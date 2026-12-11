@@ -2,12 +2,9 @@
 title: "Reasonable Doubt"
 collection: publications
 permalink: /publication/2024-11-RD-number-4
-excerpt: 'A survey of literature on jurors reasonable doubt thresholds in experimental psychology and economics.'
-date: 2024-04-29
+excerpt: "A survey of research in experimental psychology and economics on how jurors interpret the reasonable doubt standard."
+date: 2026-11-17
 venue: 'Encyclopedia of Experimental Social Science'
-paperurl: 'http://jasonralston.github.io/files/Reasonable_Doubt_survey.pdf'
-citation: 'Ralston, Jason; Hudja, Stanton. (2024). &quot;Reasonable Doubt.&quot; <i>Encyclopedia of Experimental Social Science</i>. Forthcoming.'
+citation: 'Ralston, Jason, and Stanton Hudja. (2026). <a href="https://doi.org/10.4337/9781800881587.00103">Reasonable doubt</a>. In Bereket Kebede (ed.), <i><a href="https://www.e-elgar.com/shop/usd/encyclopedia-of-experimental-social-science-9781800881570.html">Encyclopedia of Experimental Social Science</a></i>, chapter 97, pp. 483–487. Edward Elgar Publishing, November 2026.'
 status: published
 ---
-
-The contents above will be part of a list of publications, if the user clicks the link for the publication than the contents of section will be rendered as a full page, allowing you to provide more information about the paper for the reader. When publications are displayed as a single page, the contents of the above "citation" field will automatically be included below this section in a smaller font.
