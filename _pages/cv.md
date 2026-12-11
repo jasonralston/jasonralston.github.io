@@ -21,7 +21,11 @@ Education
 
 Work experience
 ======
-* August 2020 - Present: Assistant Professor
+* September 2026 - Present: Associate Professor
+  * Department of Economics
+  * Whitman College
+
+* August 2020 - September 2026: Assistant Professor
   * Department of Economics
   * Whitman College
 

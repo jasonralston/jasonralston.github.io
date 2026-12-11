@@ -11,7 +11,7 @@ locale                   : "en-US"
 title                    : "About"
 title_separator          : "-"
 name                     : &name "Jason Ralston"
-description              : &description "Assistant Professor of Economics"
+description              : &description "Associate Professor of Economics"
 url                      : https://jasonralston.github.io  # your GitHub Pages URL
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "academicpages/academicpages.github.io"
@@ -24,7 +24,7 @@ author:
   avatar           : "profile.png"
   name             : "Jason Ralston"
   pronouns         : "he/him"
-  bio              : "Assistant Professor of Economics"  # Update with your bio details
+  bio              : "Associate Professor of Economics"  # Update with your bio details
   location         : "Walla Walla, WA"
   employer         : "Whitman College"
   uri              : 
