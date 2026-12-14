@@ -60,6 +60,9 @@ layout: default
       <section class="page__content" itemprop="text">
         {% if page.collection == "publications" %}
           {% include research-entry.html item=page detail=true %}
+        {% elsif page.collection == "teaching" and page.catalog_page %}
+          <p>{{ page.excerpt | escape }}</p>
+          <p><small><cite>2026–2027 Whitman College Catalog</cite>, p. {{ page.catalog_page }}</small></p>
         {% elsif page.excerpt %}
           <div class="page__excerpt" style="font-style: italic;">
             {{ page.excerpt | markdownify }}

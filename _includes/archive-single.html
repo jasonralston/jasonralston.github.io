@@ -84,16 +84,16 @@
   </p>
 {% endif %}
 
-{% if post.collection == 'teaching' and post.syllabusurl %}
-<div>
-  <a href="{{ post.syllabusurl }}" target="_blank" rel="noopener">
-    Download Syllabus
-  </a>
-</div>
-{% endif %}
-
-
-    {% if post.excerpt and site.read_more != 'enabled' %}
+    {% if post.collection == 'teaching' %}
+      {% if post.excerpt %}
+        <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | escape }}</p>
+      {% endif %}
+      {% if post.syllabusurl %}
+        <div>
+          <a href="{{ post.syllabusurl }}" target="_blank" rel="noopener">Download Syllabus</a>
+        </div>
+      {% endif %}
+    {% elsif post.excerpt and site.read_more != 'enabled' %}
     <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>
     {% elsif post.excerpt and site.read_more == 'enabled' %}
     <p class="archive__item-excerpt" itemprop="description"><p>{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}<strong><a href="{{ base_path }}{{ post.url }}" rel="permalink"> Read more</a></strong></p></p>
