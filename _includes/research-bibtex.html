@@ -3,9 +3,10 @@
   {% when "working" %}{% assign entry_type = "techreport" %}
   {% else %}{% assign entry_type = "article" %}
 {% endcase %}
+{% assign protected_title = work.title | prepend: "{" | append: "}" %}
 {% capture bibtex %}@{{ entry_type }}{ {{- work.key }},
   author = { {{- work.authors | join: " and " }}},
-  title = { {{- work.title | prepend: "{" | append: "}" }}},
+  title = { {{- protected_title }}},
   year = { {{- pub_year }}},
 {% if work.status == "working" %}  institution = {SSRN},
   number = { {{- work.ssrn }}},
