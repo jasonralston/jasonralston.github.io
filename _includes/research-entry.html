@@ -1,0 +1,61 @@
+{% assign work = include.item %}
+{% assign pub_year = work.date | date: "%Y" %}
+{% if work.year %}{% assign pub_year = work.year %}{% endif %}
+{% assign destination = nil %}
+{% if work.status == "working" and work.ssrn %}
+  {% assign destination = "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=" | append: work.ssrn %}
+  {% assign link_label = "Working paper on SSRN" %}
+{% elsif work.status == "published" and work.doi %}
+  {% assign destination = "https://doi.org/" | append: work.doi %}
+  {% assign link_label = "Published article" %}
+{% elsif work.status == "chapter" and work.doi %}
+  {% assign destination = "https://doi.org/" | append: work.doi %}
+  {% assign link_label = "Chapter at publisher" %}
+{% endif %}
+
+{% capture byline %}{{ work.authors | array_to_sentence_string | escape }}{% endcapture %}
+{% capture venue %}
+  {% if work.status == "chapter" %}
+    In {{ work.editor }} (ed.), <i><a href="{{ work.bookurl }}">{{ work.venue | escape }}</a></i>,
+    chapter {{ work.chapter }}, pp. {{ work.pages }}. {{ work.publisher }}, {{ work.date | date: "%B %Y" }}.
+  {% elsif work.venue %}
+    <i>{{ work.venue | escape }}</i>{% if work.volume %} {{ work.volume }}{% if work.issue %}({{ work.issue }}){% endif %}, {{ work.pages }}{% endif %}.
+    {% if work.note %}{{ work.note }}.{% endif %}
+  {% endif %}
+{% endcapture %}
+
+{% if include.compact %}
+  {{ byline }}{% if work.status != "wip" %} ({{ pub_year }}){% endif %}.
+  {% if destination %}<a href="{{ destination }}">{{ work.title | escape }}</a>{% else %}{{ work.title | escape }}{% endif %}.
+  {{ venue }}
+  {% if work.status == "working" and work.ssrn %}SSRN working paper {{ work.ssrn }}.{% endif %}
+{% else %}
+  <div class="research-entry">
+    {% unless include.detail %}
+      <h3>{% if destination %}<a href="{{ work.url }}">{{ work.title | escape }}</a>{% else %}{{ work.title | escape }}{% endif %}</h3>
+    {% endunless %}
+    <p>{{ byline }}</p>
+    {% if work.venue %}
+      <p>{% if work.status == "published" %}{{ pub_year }} · {% endif %}{{ venue }}</p>
+    {% elsif work.status == "working" %}
+      <p>Working paper, {{ pub_year }}</p>
+    {% endif %}
+    {% if destination %}
+      <div class="research-links">
+        <a href="{{ destination }}">{{ link_label }}</a>
+        {% if work.status == "published" and work.pdf %}<a href="{{ work.pdf }}">PDF</a>{% endif %}
+        {% if work.key %}{% include research-bibtex.html %}{% endif %}
+      </div>
+    {% endif %}
+    {% if work.excerpt and destination %}
+      {% if include.detail %}
+        {{ work.excerpt | markdownify }}
+      {% else %}
+        <details>
+          <summary>Abstract</summary>
+          {{ work.excerpt | markdownify }}
+        </details>
+      {% endif %}
+    {% endif %}
+  </div>
+{% endif %}

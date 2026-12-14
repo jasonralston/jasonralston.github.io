@@ -8,13 +8,13 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-title                    : "About"
+title                    : "Jason D. Ralston"
 title_separator          : "-"
 name                     : &name "Jason Ralston"
 description              : &description "Associate Professor of Economics"
-url                      : https://jasonralston.github.io  # your GitHub Pages URL
+url                      : https://jasondralston.com
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "academicpages/academicpages.github.io"
+repository               : "jasonralston/jasonralston.github.io"
 
 # Site Author - The following control what appears as part of the author content on the side bar.
 # If a field is blank the icon and link will not appear.
@@ -72,37 +72,6 @@ author:
   xing             : 
   youtube          : 
   zhihu            : 
-
-# Navigation Settings
-# AcademicPages supports several sections you might include in your navigation:
-# - Home: The landing page.
-# - About: Your academic profile and contact information.
-# - Research: An overview of your research interests and projects.
-# - Publications: A list of your academic publications.
-# - Teaching: Information on courses taught, syllabi, etc.
-# - Talks: Your speaking engagements.
-# - Portfolio: A showcase of projects or works.
-# - Blog: For posts, news, or academic commentary.
-# You can add or remove sections as desired.
-nav:
-  - title: "Home"
-    url: /
-  - title: "About"
-    url: /about/
-  - title: "Publications"
-    url: /publications/
-  - title: "Working Papers"
-    url: /research/
-  - title: "Teaching"
-    url: /teaching/
-  - title: "Talks"
-    url: /talks/
-  - title:
-    url:
-  - title:
-    url:
-  - title: "Google Scholar"
-    url: "https://scholar.google.com/citations?user=tVL8BBkAAAAJ&hl=en"
 
 # Site Settings
 teaser                   :  # filename of fallback teaser image placed in /images/, e.g. "500x300.png"
@@ -172,6 +141,40 @@ include:
   - _pages
   - files
 exclude:
+  # AcademicPages examples and development files
+  - _pages/archive-layout-with-content.md
+  - _pages/category-archive.html
+  - _pages/collection-archive.html
+  - _pages/cv-json.md
+  - _pages/markdown.md
+  - _pages/non-menu-page.md
+  - _pages/page-archive.html
+  - _pages/portfolio.html
+  - _pages/tag-archive.html
+  - _pages/talkmap.html
+  - _pages/talks.html
+  - _pages/terms.md
+  - _pages/year-archive.html
+  - _posts
+  - _talks
+  - _portfolio
+  - _publications/derp
+  - files/bibtex1.bib
+  - files/paper1.pdf
+  - files/paper2.pdf
+  - files/paper3.pdf
+  - files/slides1.pdf
+  - files/slides2.pdf
+  - files/slides3.pdf
+  - markdown_generator
+  - talkmap
+  - talkmap.py
+  - talkmap.ipynb
+  - talkmap_out.ipynb
+  - scripts
+  - CONTRIBUTING.md
+  - Dockerfile
+  - docker-compose.yaml
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

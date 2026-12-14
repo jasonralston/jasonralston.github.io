@@ -1,0 +1,24 @@
+{% case work.status %}
+  {% when "chapter" %}{% assign entry_type = "incollection" %}
+  {% when "working" %}{% assign entry_type = "techreport" %}
+  {% else %}{% assign entry_type = "article" %}
+{% endcase %}
+{% capture bibtex %}@{{ entry_type }}{ {{- work.key }},
+  author = { {{- work.authors | join: " and " }}},
+  title = { {{- work.title }}},
+  year = { {{- pub_year }}},
+{% if work.status == "working" %}  institution = {SSRN},
+  number = { {{- work.ssrn }}},
+  url = { {{- destination }}}
+{% else %}{% if work.status == "chapter" %}  booktitle = { {{- work.venue }}},
+  editor = { {{- work.editor }}},
+  publisher = { {{- work.publisher }}},
+  chapter = { {{- work.chapter }}},
+{% else %}  journal = { {{- work.venue | replace: "&", "\&" }}},
+{% endif %}{% if work.volume %}  volume = { {{- work.volume }}},
+{% endif %}{% if work.issue %}  number = { {{- work.issue }}},
+{% endif %}{% if work.pages %}  pages = { {{- work.pages | replace: "–", "--" }}},
+{% endif %}  doi = { {{- work.doi }}}
+{% endif %}}
+{% endcapture %}
+<a href="data:application/x-bibtex;charset=utf-8,{{ bibtex | url_encode | replace: '+', '%20' }}" download="{{ work.key }}.bib">BibTeX</a>

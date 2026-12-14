@@ -1,37 +1,29 @@
 ---
 layout: archive
-title: "Sitemap"
+title: Sitemap
 permalink: /sitemap/
 author_profile: false
 ---
 
-{% include base_path %}
+<ul>
+  <li><a href="/">About Jason D. Ralston</a></li>
+  {% for item in site.data.navigation.main %}
+    <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+  {% endfor %}
+</ul>
 
-A list of all the posts and pages found on the site. For you robots out there, there is an [XML version]({{ base_path }}/sitemap.xml) available for digesting as well.
+<h2>Research</h2>
+<ul>
+  {% for paper in site.publications reversed %}
+    {% unless paper.status == "wip" %}
+      <li><a href="{{ paper.url }}">{{ paper.title | escape }}</a></li>
+    {% endunless %}
+  {% endfor %}
+</ul>
 
-<h2>Pages</h2>
-{% for post in site.pages %}
-  {% include archive-single.html %}
-{% endfor %}
-
-<h2>Posts</h2>
-{% for post in site.posts %}
-  {% include archive-single.html %}
-{% endfor %}
-
-{% capture written_label %}'None'{% endcapture %}
-
-{% for collection in site.collections %}
-{% unless collection.output == false or collection.label == "posts" %}
-  {% capture label %}{{ collection.label }}{% endcapture %}
-  {% if label != written_label %}
-  <h2>{{ label }}</h2>
-  {% capture written_label %}{{ label }}{% endcapture %}
-  {% endif %}
-{% endunless %}
-{% for post in collection.docs %}
-  {% unless collection.output == false or collection.label == "posts" %}
-  {% include archive-single.html %}
-  {% endunless %}
-{% endfor %}
-{% endfor %}
+<h2>Teaching</h2>
+<ul>
+  {% for course in site.teaching reversed %}
+    <li><a href="{{ course.url }}">{{ course.title | escape }}</a></li>
+  {% endfor %}
+</ul>

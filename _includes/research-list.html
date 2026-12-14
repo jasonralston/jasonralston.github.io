@@ -1,0 +1,21 @@
+<div class="research-list">
+{% for group in site.data.research_sections %}
+  {% assign papers = site.publications | where: "status", group.status | sort: "date" | reverse %}
+  {% if papers.size > 0 %}
+    <section id="{{ group.title | slugify }}">
+      {% if include.compact %}
+        <h3>{{ group.title }}</h3>
+      {% else %}
+        <h2>{{ group.title }}</h2>
+      {% endif %}
+      <ul>
+        {% for paper in papers %}
+          <li>
+            {% include research-entry.html item=paper compact=include.compact %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endfor %}
+</div>

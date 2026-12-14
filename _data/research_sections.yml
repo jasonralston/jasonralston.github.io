@@ -1,0 +1,8 @@
+- status: published
+  title: Peer-Reviewed Journal Articles
+- status: chapter
+  title: Book Chapters and Encyclopedia Entries
+- status: working
+  title: Working Papers
+- status: wip
+  title: Research in Progress

@@ -19,8 +19,12 @@ Our results raise serious concerns about the practice of using criminal
 records in hiring, as convictions are often poor indicators of actual
 culpability.'
 date: 2025-07-11
-venue: 'Review of Law and Economics'
-paperurl: https://www.degruyterbrill.com/document/doi/10.1515/rle-2024-0053/html
-citation: 'Ralston, Jason; Aimone, Jason; Rentschler, Lucas; North, Charles, North. (2025). &quot;Bias, Trust, and Trustworthiness: An Experimental Study of Post Justice System Outcomes.&quot; <i>Review of Law and Economics</i>.'
-status: published
+status: "published"
+authors: ["Jason Ralston","Jason Aimone","Charles North","Lucas Rentschler"]
+doi: "10.1515/rle-2024-0053"
+key: "Ralston2025Trust"
+venue: "Review of Law & Economics"
+volume: 21
+issue: 2
+pages: "249–281"
 ---
