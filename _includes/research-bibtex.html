@@ -5,7 +5,7 @@
 {% endcase %}
 {% capture bibtex %}@{{ entry_type }}{ {{- work.key }},
   author = { {{- work.authors | join: " and " }}},
-  title = { {{- work.title }}},
+  title = { {{- work.title | prepend: "{" | append: "}" }}},
   year = { {{- pub_year }}},
 {% if work.status == "working" %}  institution = {SSRN},
   number = { {{- work.ssrn }}},
@@ -14,7 +14,7 @@
   editor = { {{- work.editor }}},
   publisher = { {{- work.publisher }}},
   chapter = { {{- work.chapter }}},
-{% else %}  journal = { {{- work.venue | replace: "&", "\&" }}},
+{% else %}  journal = { {{- work.venue | split: "&" | join: "\&" }}},
 {% endif %}{% if work.volume %}  volume = { {{- work.volume }}},
 {% endif %}{% if work.issue %}  number = { {{- work.issue }}},
 {% endif %}{% if work.pages %}  pages = { {{- work.pages | replace: "–", "--" }}},
