@@ -49,7 +49,7 @@
     {% if post.venue %}
       <i>{{ post.venue }}</i>
     {% endif %}
-    {% if (post.type or post.venue) and post.date %}
+    {% if post.venue and post.date %}
       , 
     {% endif %}
     {{ post.date | default: "1900-01-01" | date: "%Y" }}

@@ -1,7 +1,8 @@
 ---
-title: "Introduction to Econometrics"
+title: "ECON 327 — Introduction to Econometrics"
 collection: teaching
 permalink: /teaching/Econometrics
-date: 2023-01-01
-syllabusurl: 'http://jasonralston.github.io/files/ECON_327_Syllabus_S23.pdf'
+type: "Fall"
+date: 2026-09-01
+syllabusurl: '/files/ECON_327_Syllabus_F26.pdf'
 ---
